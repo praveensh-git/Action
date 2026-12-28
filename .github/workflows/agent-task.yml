@@ -20,7 +20,7 @@ jobs:
       - env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          npx @github/copilot-cli \
+          npx @github/copilot \
             -p "Summarize recent changes in this repository" \
             --no-ask-user
 
