@@ -1,0 +1,31 @@
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  agent-task:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx @github/copilot-cli \
+            -p "Summarize recent changes in this repository" \
+            --no-ask-user
+
+      - run: |
+          npx @github/copilot-cli \
+            --agent security-reviewer \
+            -p "Review this code for vulnerabilities" \
+            --no-ask-user
